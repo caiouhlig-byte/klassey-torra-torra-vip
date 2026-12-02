@@ -60,30 +60,35 @@ h2{font-size:32px;text-align:center}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:20px 0 64px;text-align:center;
-  background:
-   radial-gradient(70% 50% at 50% 0%,#FBF6F0 0%,rgba(251,246,240,0) 70%),
-   repeating-linear-gradient(118deg,rgba(36,22,15,0) 0 70px,rgba(36,22,15,.035) 70px 120px),
-   var(--areia)}
+  background:radial-gradient(80% 55% at 50% 0%,#FBF6F0 0%,rgba(251,246,240,0) 70%),var(--areia)}
 .topo{display:flex;justify-content:center;padding:8px 0 28px}
 .topo img{width:132px;height:auto}
-.hero .rotulo{display:inline-flex;align-items:center;gap:10px}
-.hero .rotulo:before{content:"";width:8px;height:8px;border-radius:50%;background:#25D366;box-shadow:0 0 0 4px rgba(37,211,102,.18)}
 .hero h1{margin-top:4px}
 .titulo-tarja{position:relative;display:inline-block;margin-top:.06em}
-.gorro{position:absolute;width:.78em;height:.72em;left:-.3em;top:-.5em;transform:rotate(-18deg);filter:drop-shadow(0 6px 8px rgba(36,22,15,.22));pointer-events:none}
+.hero .tarja{border-radius:.14em;padding:.06em .2em .1em}
+.gorro{position:absolute;width:.78em;height:.72em;left:-.3em;top:-.5em;transform:rotate(-18deg);filter:drop-shadow(0 6px 8px rgba(36,22,15,.22));pointer-events:none;z-index:2}
 .hero .sub{max-width:540px;margin:22px auto 0;color:var(--muted);font-size:16px}
 .hero .sub b{color:var(--texto);font-weight:700}
 
-.palco{position:relative;margin:36px auto 0;width:min(100%,760px);display:flex;justify-content:center;align-items:flex-end}
-.tela{position:relative;z-index:2;width:min(64vw,300px);aspect-ratio:9/16;background:var(--espresso);box-shadow:0 30px 60px -20px rgba(36,22,15,.45),0 0 0 6px var(--superficie),0 0 0 7px var(--linha)}
-.tela video{width:100%;height:100%;object-fit:cover}
-.frasco{position:absolute;bottom:0;z-index:1;height:auto}
-.frasco img{height:100%;width:auto}
-.frasco:after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,22,15,.45),rgba(36,22,15,0))}
-.f1{left:2%;height:190px}.f2{right:2%;height:170px}
-.f1 img,.f2 img{height:100%}
-.bancada{position:absolute;left:-6%;right:-6%;bottom:-18px;height:18px;background:linear-gradient(#D9CBB9,#CDBCA7);z-index:0}
-@media(max-width:560px){.f1{left:-4%;height:132px}.f2{right:-4%;height:120px}}
+/* palco: celular e frascos em pé na bancada de travertino */
+.palco{--cena:330px;--fone:214px;position:relative;margin:18px auto 0;height:calc(var(--fone)*2.044 + var(--cena)*.305 + 24px)}
+.cena{position:absolute;left:50%;bottom:0;height:var(--cena);width:calc(var(--cena)*1.65);transform:translateX(-50%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 30%,#000 78%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 30%,#000 78%,transparent);mask-composite:intersect}
+.cena img{width:100%;height:100%}
+.objetos{position:absolute;left:50%;bottom:calc(var(--cena)*.305);transform:translateX(-50%);display:flex;align-items:flex-end;gap:0;width:max-content}
+.objetos>*{flex:none}
+.fone{position:relative;width:var(--fone);aspect-ratio:450/920;z-index:2;filter:drop-shadow(-22px 10px 18px rgba(92,48,20,.28))}
+.fone video{position:absolute;left:5.33%;top:2.5%;width:89.34%;height:95%;object-fit:cover;border-radius:15.4%/7.1%;background:var(--espresso)}
+.fone>img{position:absolute;inset:0;width:100%;height:100%}
+.fone:after,.fr:after{content:"";position:absolute;left:10%;right:10%;bottom:-5px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,12,.55),rgba(60,30,12,0));z-index:-1}
+.fr{position:relative;filter:drop-shadow(-16px 8px 12px rgba(92,48,20,.3))}
+.fr img{height:100%;width:auto}
+.fr1{height:calc(var(--fone)*.7);margin-right:-18px;z-index:3}
+.fr2{height:calc(var(--fone)*.64);margin-left:-14px;z-index:3}
+@media(min-width:768px){.palco{--cena:560px;--fone:258px}}
+.hero .acao{margin-top:28px}
+.hero .cta{border-radius:18px;box-shadow:0 14px 30px -14px rgba(148,52,23,.6)}
 
 .acao{margin:52px auto 0;max-width:640px}
 .confianca{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -209,10 +214,12 @@ footer img{width:96px;margin:0 auto 10px;opacity:.9}
     <p class="sub">Você foi convidado. Perfumes árabes originais com <b>preço de queima</b>, direto no seu WhatsApp. É no grupo que a Klassey solta as ofertas relâmpago e os lotes de devolução a preço de custo.</p>
 
     <div class="palco">
-      <div class="bancada"></div>
-      <div class="frasco f1"><img src="img/cdni.webp" alt="Club de Nuit Intense"></div>
-      <div class="tela"><video src="v/special-oud.mp4" poster="v/special-oud.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do perfume Special Oud"></video></div>
-      <div class="frasco f2"><img src="img/yara.webp" alt="Yara"></div>
+      <div class="cena"><img src="img/bancada.webp" alt="" width="2000" height="1212"></div>
+      <div class="objetos">
+        <div class="fr fr1"><img src="img/cdni.webp" width="300" height="480" alt="Club de Nuit Intense"></div>
+        <div class="fone"><video src="v/special-oud.mp4" poster="v/special-oud.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do perfume Special Oud"></video><img src="img/iphone.webp" alt="" width="675" height="1380"></div>
+        <div class="fr fr2"><img src="img/yara.webp" width="195" height="480" alt="Yara"></div>
+      </div>
     </div>
 
     <div class="acao">

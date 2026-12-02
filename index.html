@@ -359,7 +359,7 @@ document.querySelectorAll(".faq details").forEach(d=>{
   const s=d.querySelector("summary");
   s.addEventListener("click",e=>{e.preventDefault();
     if(d.open){d.classList.remove("aberto");setTimeout(()=>d.open=false,380)}
-    else{d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("aberto")))}
+    else{d.open=true;void d.offsetHeight;d.classList.add("aberto")}
   });
 });
 
